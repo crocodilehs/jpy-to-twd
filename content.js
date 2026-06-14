@@ -1,48 +1,67 @@
-// 當輸入時會即時更新
 document.addEventListener("DOMContentLoaded", function () {
+    const yenInput = document.getElementById("yen");
+    const twdInput = document.getElementById("twd");
+    const toNTDInput = document.getElementById("toNTD");
+    const calcBtn = document.getElementById("calcBtn");
+    const resultDisplay = document.getElementById("resultDisplay");
+    const resultHint = document.getElementById("resultHint");
+    const resultCard = document.getElementById("resultCard");
+    const rateBadge = document.getElementById("rateBadge");
 
     fetch("https://tw.rter.info/capi.php")
         .then(response => {
-            if (!response.ok) {
-                throw new Error(`Network response was not ok: ${response.status} ${response.statusText}`);
-            }
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             return response.json();
         })
         .then(data => {
-            if (data.USDTWD && data.USDJPY) {
-                const usdToTwd = data.USDTWD.Exrate;
-                const usdToJpy = data.USDJPY.Exrate;
-
-                const exchangeRate = (usdToTwd / usdToJpy).toFixed(3); // 查詢最新匯率
-                // 獲取元素
-                const yenInput = document.getElementById("yen");
-                const twdInput = document.getElementById("twd");
-                const toNTDInput = document.getElementById("toNTD");
-                const resultInput = document.getElementById("result");
-                const calculateButton = document.querySelector("button");
-
-                yenInput.addEventListener("input", function () {
-                    // 確保輸入的值為有效數字
-                    const yenAmount = parseFloat(yenInput.value);
-                    if (!isNaN(yenAmount)) {
-                        // 將日幣轉換為新台幣
-                        const ntdAmount = yenAmount * exchangeRate;
-                        toNTDInput.value = ntdAmount.toFixed(3); // 四捨五入至3位小數
-                    } else {
-                        toNTDInput.value = "";
-                    }
-                    // 設置“計算”按鈕的點擊事件
-                    calculateButton.addEventListener("click", function () {
-                        const priceDifference = toNTDInput.value - twdInput.value;
-                        resultInput.value = priceDifference.toFixed(3);
-                    });
-                });
-            } else {
-                console.error("Data for USDTWD and/or USDJPY not found in the response.");
+            if (!data.USDTWD || !data.USDJPY) {
+                rateBadge.textContent = "匯率載入失敗";
+                return;
             }
+
+            const usdToTwd = data.USDTWD.Exrate;
+            const usdToJpy = data.USDJPY.Exrate;
+            const exchangeRate = usdToTwd / usdToJpy;
+
+            rateBadge.textContent = `1 JPY ≈ ${exchangeRate.toFixed(3)} TWD`;
+
+            yenInput.addEventListener("input", function () {
+                const yenAmount = parseFloat(yenInput.value);
+                if (!isNaN(yenAmount) && yenAmount >= 0) {
+                    toNTDInput.value = (yenAmount * exchangeRate).toFixed(3);
+                } else {
+                    toNTDInput.value = "";
+                }
+            });
+
+            calcBtn.addEventListener("click", function () {
+                const converted = parseFloat(toNTDInput.value);
+                const actual = parseFloat(twdInput.value);
+                if (isNaN(converted) || isNaN(actual)) {
+                    resultDisplay.textContent = "請先輸入金額";
+                    resultHint.textContent = "";
+                    resultCard.className = "result-card";
+                    return;
+                }
+
+                const diff = converted - actual;
+                const sign = diff >= 0 ? "+" : "";
+                resultDisplay.textContent = `${sign}${diff.toFixed(2)} TWD`;
+
+                if (diff > 0) {
+                    resultHint.textContent = "換算後比實際付款多";
+                    resultCard.className = "result-card positive";
+                } else if (diff < 0) {
+                    resultHint.textContent = "換算後比實際付款少";
+                    resultCard.className = "result-card negative";
+                } else {
+                    resultHint.textContent = "金額完全相同";
+                    resultCard.className = "result-card";
+                }
+            });
         })
         .catch(error => {
-            console.error(`There was a problem with the fetch operation: ${error.message}`);
+            rateBadge.textContent = "無法取得匯率";
+            console.error("匯率載入失敗:", error.message);
         });
-})
-
+});

@@ -1,31 +1,234 @@
-h1 {
-    text-align: center;
-    padding: 10px;
-}
-
-hr {
-    margin: 5px 5px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    width: 15rem;
+    width: 280px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: #f0f4f8;
+    color: #2d3748;
 }
 
-div {
-    padding: 5px;
-    margin: 0px;
+.app {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 0 12px;
 }
 
-button {
-    width: 230px;
-    margin: 0px 5px 15px;
+/* Header */
+.header {
+    background: linear-gradient(135deg, #e53e3e 0%, #c05621 100%);
+    padding: 18px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
 }
 
-#secondPart {
-    margin-bottom: 0%;
+.header-icon {
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1;
 }
 
-#secondPartInput {
-    padding: 0%;
-    margin: 0%;
+.header-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.rate-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Card */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 0 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Section label */
+.section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Input row */
+.input-row {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.input-row:focus-within {
+    border-color: #e53e3e;
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+}
+
+.result-row {
+    background: #fff8f5;
+    border-color: #fbd38d;
+}
+
+.currency-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0 10px;
+    white-space: nowrap;
+    border-right: 1.5px solid #e2e8f0;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.5px;
+}
+
+.currency-tag.jpy {
+    background: #fff5f5;
+    color: #c53030;
+}
+
+.currency-tag.twd {
+    background: #fffaf0;
+    color: #c05621;
+}
+
+.amount-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0 10px;
+    height: 38px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #2d3748;
+    background: transparent;
+    width: 0;
+}
+
+.amount-input::placeholder {
+    color: #cbd5e0;
+    font-weight: 400;
+}
+
+.amount-input:disabled {
+    color: #c05621;
+    font-weight: 600;
+}
+
+/* Arrow divider */
+.arrow-divider {
+    text-align: center;
+    font-size: 18px;
+    color: #a0aec0;
+    line-height: 1;
+    margin: 2px 0;
+}
+
+/* Calculate button */
+.calc-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #e53e3e 0%, #c05621 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: opacity 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.calc-btn:hover {
+    opacity: 0.9;
+}
+
+.calc-btn:active {
+    transform: scale(0.98);
+}
+
+.calc-icon {
+    font-size: 16px;
+}
+
+/* Result card */
+.result-card {
+    background: #f7fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+    min-height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.result-card.positive {
+    background: #f0fff4;
+    border-color: #9ae6b4;
+}
+
+.result-card.negative {
+    background: #fff5f5;
+    border-color: #fed7d7;
+}
+
+.result-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #a0aec0;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.result-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #4a5568;
+    line-height: 1.2;
+}
+
+.result-card.positive .result-value {
+    color: #276749;
+}
+
+.result-card.negative .result-value {
+    color: #c53030;
+}
+
+.result-hint {
+    font-size: 11px;
+    color: #718096;
 }
